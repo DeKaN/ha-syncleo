@@ -119,7 +119,9 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
 
     @property
     def current_temperature(self) -> float | None:
-        return self._current_temp
+        if self._current_temp is None:
+            return None
+        return self._profile.decode_current_temperature(self._current_temp)
 
     @property
     def current_humidity(self) -> float | None:

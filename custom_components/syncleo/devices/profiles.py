@@ -309,6 +309,10 @@ class ClimateProfile(
     def supported_platforms(self) -> list[Platform]:
         return super().supported_platforms + [Platform.CLIMATE]
 
+    def decode_current_temperature(self, value: float) -> float:
+        """Return the temperature decoded by the command."""
+        return value
+
 
 @dataclass(kw_only=True)
 class BreezerProfile(ClimateProfile):
@@ -341,6 +345,14 @@ class BreezerProfile(ClimateProfile):
         self.fan_modes_map = {
             str(speed): speed for speed in range(1, self.fan_modes_count + 1)
         }
+
+    def decode_current_temperature(self, value: float) -> float:
+        """Restore the signed integer byte and keep the fractional digits."""
+        if value < 128:
+            return value
+
+        integer = int(value)
+        return round(integer - 256 - (value - integer), 2)
 
 
 @dataclass(kw_only=True)
