@@ -77,7 +77,7 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
 
     @property
     def hvac_action(self) -> HVACAction | None:
-        field_key = self._profile.heating_program_data_field
+        field_key = self._profile.action_program_data_field
         if field_key is None:
             return None
         if self._current_hvac_mode == HVACMode.OFF:
