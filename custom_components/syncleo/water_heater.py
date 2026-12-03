@@ -65,12 +65,6 @@ class SyncleoWaterHeater(SyncleoBaseEntity[WaterHeaterProfile], WaterHeaterEntit
     def native_target_temperature(self) -> float | None:
         return self._target_temp
 
-    # Home Assistant 2026.10 still uses the legacy temperature API.
-    if not hasattr(WaterHeaterEntity, "native_current_temperature"):
-        _attr_temperature_unit = _attr_native_temperature_unit
-        current_temperature = native_current_temperature
-        target_temperature = native_target_temperature
-
     @callback
     def _handle_device_update(self, cmd):
         super()._handle_device_update(cmd)

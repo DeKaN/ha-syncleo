@@ -121,12 +121,6 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
     def native_current_temperature(self) -> float | None:
         return self._current_temp
 
-    # Home Assistant 2026.10 still uses the legacy temperature API.
-    if not hasattr(ClimateEntity, "native_current_temperature"):
-        _attr_temperature_unit = _attr_native_temperature_unit
-        current_temperature = native_current_temperature
-        target_temperature = native_target_temperature
-
     @property
     def current_humidity(self) -> float | None:
         return self._current_humidity
