@@ -16,7 +16,7 @@ Repository = "https://github.com/DeKaN/ha-syncleo.git"
 
 [dependency-groups]
 dev = [
-    "homeassistant-stubs>=2026.10.0",
+    "homeassistant>=2026.12.0",
     "mypy==1.20.2",
     "pre-commit>=4.6.2",
     "ruff>=0.16.4",
