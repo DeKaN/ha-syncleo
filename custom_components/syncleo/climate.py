@@ -36,7 +36,7 @@ async def async_setup_entry(
 
 
 class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_name = None
     _attr_translation_key = TRANLATION_KEY_CLIMATE
 
@@ -128,13 +128,13 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
         return self._attr_max_temp
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         if not self.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE:
             return None
         return self._target_temp
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._current_temp
 
     @property

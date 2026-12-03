@@ -30,7 +30,7 @@ async def async_setup_entry(
 
 
 class SyncleoWaterHeater(SyncleoBaseEntity[WaterHeaterProfile], WaterHeaterEntity):
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_name = None
 
     def __init__(self, connection, profile: WaterHeaterProfile, entry):
@@ -58,11 +58,11 @@ class SyncleoWaterHeater(SyncleoBaseEntity[WaterHeaterProfile], WaterHeaterEntit
         return self._current_operation
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._current_temp
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self._target_temp
 
     @callback
