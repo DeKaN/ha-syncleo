@@ -449,6 +449,7 @@ PROFILES = [
         hvac_modes_map={HVACMode.OFF: 0, HVACMode.HEAT: 1},
         default_hvac_mode=HVACMode.HEAT,
         turn_on_program_data_field=PD_TURN_ON,
+        action_program_data_field=PD_POWER,
         presets={
             PRESET_NONE: PresetConfig(mode=0),
             PRESET_COMFORT: PresetConfig(mode=1),

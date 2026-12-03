@@ -8,6 +8,7 @@ from homeassistant.components.climate.const import (
     SWING_OFF,
     SWING_VERTICAL,
     ClimateEntityFeature,
+    HVACAction,
     HVACMode,
 )
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
@@ -73,6 +74,21 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
     @property
     def hvac_mode(self) -> HVACMode:
         return self._current_hvac_mode
+
+    @property
+    def hvac_action(self) -> HVACAction | None:
+        field_key = self._profile.action_program_data_field
+        if field_key is None:
+            return None
+        if self._current_hvac_mode == HVACMode.OFF:
+            return HVACAction.OFF
+
+        data = self.get_known_program_data(field_key)
+        if data is None:
+            return None
+        if int.from_bytes(data, byteorder="little") > 0:
+            return HVACAction.HEATING
+        return HVACAction.IDLE
 
     @property
     def preset_mode(self) -> str | None:
