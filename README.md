@@ -19,6 +19,7 @@ A: Look at your "Share URL", it has a specific format: `rusklimat://device-share
 
 ## Installation
 
+<!-- ha-marketplace:exclude-start -->
 ### Install from HACS
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=DeKaN&repository=ha-syncleo&category=Integration)
 
@@ -26,8 +27,9 @@ Or
 1. Have [HACS][hacs] installed, this will allow you to easily manage and track updates.
 1. Search for "Syncleo".
 1. Click Install below the found integration.
+<!-- ha-marketplace:exclude-end -->
 
-Then add device via these steps:
+Add device via these steps:
 1. Wait for autodiscovery (it's important).
 1. Paste "Share URL" from mobile app at adding device.
 1. Fix Vendor/Model if needed.
