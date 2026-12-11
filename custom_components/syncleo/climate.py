@@ -205,7 +205,7 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
             self._target_temp = float(cmd.value)
             update_needed = True
 
-        elif cmd.command_type == UdpCommandType.TEMPERATURE:
+        elif cmd.command_type == self._profile.cmd_current_temperature:
             self._current_temp = float(cmd.value)
             update_needed = True
 
