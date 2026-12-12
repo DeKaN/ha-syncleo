@@ -16,6 +16,31 @@
           }
         }
       }
+    },
+    "climate": {
+      "syncleo_climate": {
+        "default": "mdi:radiator",
+        "state": {
+          "off": "mdi:radiator-off"
+        },
+        "state_attributes": {
+          "fan_mode": {
+            "state": {
+              "auto": "mdi:flash-auto",
+              "10_percent": "mdi:numeric-1-box",
+              "20_percent": "mdi:numeric-2-box",
+              "30_percent": "mdi:numeric-3-box",
+              "40_percent": "mdi:numeric-4-box",
+              "50_percent": "mdi:numeric-5-box",
+              "60_percent": "mdi:numeric-6-box",
+              "70_percent": "mdi:numeric-7-box",
+              "80_percent": "mdi:numeric-8-box",
+              "90_percent": "mdi:numeric-9-box",
+              "100_percent": "mdi:numeric-10-box"
+            }
+          }
+        }
+      }
     }
   }
 }
