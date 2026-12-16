@@ -206,7 +206,9 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
 
         elif cmd.command_type == UdpCommandType.TARGET_TEMPERATURE:
             self._target_temp = float(cmd.value)
-            self._reported_setpoint = self.min_temp <= self._target_temp <= self.max_temp
+            self._reported_setpoint = (
+                self.min_temp <= self._target_temp <= self.max_temp
+            )
             update_needed = True
 
         elif cmd.command_type == UdpCommandType.TEMPERATURE:
