@@ -300,6 +300,7 @@ class ClimateProfile(
 
     presets: dict[str, PresetConfig] = field(default_factory=dict)
     target_temperature_requirement: str | None = None
+    prefer_reported_setpoint: bool = False
 
     cmd_fan_mode: UdpCommandType | None = None
     fan_modes_map: dict[str, int] = field(default_factory=dict)

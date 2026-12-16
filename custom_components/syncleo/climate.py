@@ -67,6 +67,7 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
         self._current_hvac_mode = HVACMode.OFF
         self._current_preset_mode = PRESET_NONE if profile.presets else None
         self._target_temp: float | None = None
+        self._reported_setpoint = False
         self._current_temp: float | None = None
         self._current_humidity: float | None = None
         self._fan_mode: str | None = None
@@ -112,7 +113,9 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
     @property
     def supported_features(self) -> ClimateEntityFeature:
         features = self._profile.supported_features
-        if self._requirement_is_absent(self._profile.target_temperature_requirement):
+        if self._requirement_is_absent(
+            self._profile.target_temperature_requirement
+        ) and not (self._profile.prefer_reported_setpoint and self._reported_setpoint):
             features &= ~ClimateEntityFeature.TARGET_TEMPERATURE
         return features
 
@@ -203,6 +206,7 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
 
         elif cmd.command_type == UdpCommandType.TARGET_TEMPERATURE:
             self._target_temp = float(cmd.value)
+            self._reported_setpoint = self.min_temp <= self._target_temp <= self.max_temp
             update_needed = True
 
         elif cmd.command_type == UdpCommandType.TEMPERATURE:

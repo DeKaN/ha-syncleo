@@ -242,6 +242,8 @@ PROFILES = [
     BreezerProfile(
         vendor=VENDOR_RUSCLIMATE,
         device_type=59,
+        # Some ASP-200S units report a setpoint with a zero heater flag.
+        prefer_reported_setpoint=True,
         turn_on_program_data_field=PD_TURN_ON,
         target_temperature_requirement=PD_HEATER_INSTALLED,
         presets={
