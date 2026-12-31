@@ -891,7 +891,7 @@ dev = [
 ]
 
 [package.metadata]
-requires-dist = [{ name = "pysyncleo", specifier = "==0.4.1" }]
+requires-dist = [{ name = "pysyncleo", specifier = "==0.4.2" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -1829,14 +1829,14 @@ wheels = [
 
 [[package]]
 name = "pysyncleo"
-version = "0.4.1"
+version = "0.4.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/1d/3b/9e777f48afc8ddf24f70a1b8c245b13f8438fdce6b9934366a30870e9edf/pysyncleo-0.4.1.tar.gz", hash = "sha256:43fea53e10e1a6fa0fb87e9be312adf967e701d178c0929e27152703f7ade44d", size = 43249, upload-time = "2026-11-04T23:15:04.179Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/0a/83/b744e699bb47ce2fcb4fe5f3834f0fa53f29be14c8f29bb970a8e965ee4e/pysyncleo-0.4.2.tar.gz", hash = "sha256:331cb2408d85e1b4d22eb14ab28a36d9d34e6a9b5309176420e47f6dd046d22a", size = 43342, upload-time = "2026-12-05T00:41:53.049Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/2d/3a/bfb5e079b65550caffe16ca76d8291569035984abe038e4f57c9b29e21a3/pysyncleo-0.4.1-py3-none-any.whl", hash = "sha256:48f4c2de1772d625b90d89c71d987a75f32762f5305b5763740b8f0666bc7512", size = 16767, upload-time = "2026-11-04T23:15:02.991Z" },
+    { url = "https://files.pythonhosted.org/packages/5e/9f/b7e5756b2ca2238a9c61d5add1bffffeb80ecf0e7d3ddb129a6ea2407f25/pysyncleo-0.4.2-py3-none-any.whl", hash = "sha256:11269f0ffc876b34eda55d0b2e0b04c2e3358d56577c3ce79290ccf3b0714ffb", size = 16870, upload-time = "2026-12-05T00:41:52.302Z" },
 ]
 
 [[package]]
