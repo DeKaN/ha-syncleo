@@ -80,6 +80,17 @@
         "state_attributes": {
           "fan_mode": {
             "state": {
+              "auto": "Auto",
+              "10_percent": "10%",
+              "20_percent": "20%",
+              "30_percent": "30%",
+              "40_percent": "40%",
+              "50_percent": "50%",
+              "60_percent": "60%",
+              "70_percent": "70%",
+              "80_percent": "80%",
+              "90_percent": "90%",
+              "100_percent": "100%",
               "max": "Max",
               "mid_high": "Mid-High",
               "mid_low": "Mid-Low",

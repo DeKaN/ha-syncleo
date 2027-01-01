@@ -3,9 +3,11 @@ from homeassistant.components.climate.const import (
     PRESET_ECO,
     PRESET_NONE,
     HVACMode,
+    ClimateEntityFeature,
 )
 from homeassistant.components.sensor import SensorStateClass
 from homeassistant.const import UnitOfTime
+from pysyncleo.enums import UdpCommandType
 
 from ..const import (
     FEATURE_ACCESS_CONTROL,
@@ -74,6 +76,22 @@ PROFILES = [
                 mode=3, offset=0, min_value=3, max_value=7
             ),
         },
+        cmd_fan_mode=UdpCommandType.SPEED,
+        fan_modes_map={
+            "auto": 0,
+            "20_percent": 1,
+            "40_percent": 2,
+            "60_percent": 3,
+            "80_percent": 4,
+            "100_percent": 5,
+        },
+        supported_features=(
+            ClimateEntityFeature.TARGET_TEMPERATURE
+            | ClimateEntityFeature.PRESET_MODE
+            | ClimateEntityFeature.FAN_MODE
+            | ClimateEntityFeature.TURN_ON
+            | ClimateEntityFeature.TURN_OFF
+        ),
         binary_sensors=[FEATURE_ACCESS_CONTROL, FEATURE_ERROR],
         numbers=[FEATURE_POWER_LEVEL, PD_ECO_DELTA, PD_ANTI_FROST_TEMP, FEATURE_TIMER],
         number_configs={
@@ -466,6 +484,27 @@ PROFILES = [
             ),
             PD_TURN_ON: ProgramDataField(mode=4, offset=0),
         },
+        cmd_fan_mode=UdpCommandType.SPEED,
+        fan_modes_map={
+            "auto": 0,
+            "10_percent": 1,
+            "20_percent": 2,
+            "30_percent": 3,
+            "40_percent": 4,
+            "50_percent": 5,
+            "60_percent": 6,
+            "70_percent": 7,
+            "80_percent": 8,
+            "90_percent": 9,
+            "100_percent": 10,
+        },
+        supported_features=(
+            ClimateEntityFeature.TARGET_TEMPERATURE
+            | ClimateEntityFeature.PRESET_MODE
+            | ClimateEntityFeature.FAN_MODE
+            | ClimateEntityFeature.TURN_ON
+            | ClimateEntityFeature.TURN_OFF
+        ),
         data_source_features=[
             FEATURE_DATA_SOURCE_CURRENT_TEMPERATURE,
             FEATURE_DATA_SOURCE_TARGET_TEMPERATURE,
