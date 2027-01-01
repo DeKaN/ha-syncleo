@@ -1,6 +1,6 @@
 [project]
 name = "ha-syncleo"
-version = "0.7.1"
+version = "0.7.2"
 description = "A Home Assistant integration to control devices using Syncleo IoT (Rusclimate/Polaris)"
 readme = "README.md"
 authors = [
@@ -8,7 +8,7 @@ authors = [
 ]
 requires-python = ">=3.14.2"
 dependencies = [
-    "pysyncleo==0.4.1",
+    "pysyncleo==0.4.2",
 ]
 
 [project.urls]
@@ -17,7 +17,7 @@ Issues = "https://github.com/Lepi4/ha-syncleo/issues"
 
 [dependency-groups]
 dev = [
-    "homeassistant-stubs>=2026.10.0",
+    "homeassistant>=2026.12.0",
     "mypy==1.20.2",
     "pre-commit>=4.6.2",
     "ruff>=0.16.4",

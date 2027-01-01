@@ -71,6 +71,7 @@ from .const import (
     FEATURE_EXPENDABLES_ANODE,
     FEATURE_EXPENDABLES_FILTER,
     FEATURE_EXPENDABLES_PREFILTER,
+    FEATURE_FAN_SPEED,
     FEATURE_GATEWAY_LATENCY,
     FEATURE_GATEWAY_PACKET_LOSS,
     FEATURE_GOLDSTAR_GSTI_BREEZE_AWAY,
@@ -117,6 +118,7 @@ FEATURE_TO_COMMAND_MAP = {
     FEATURE_EXPENDABLES_ANODE: CmdExpendables,
     FEATURE_EXPENDABLES_FILTER: CmdExpendables,
     FEATURE_EXPENDABLES_PREFILTER: CmdExpendables,
+    FEATURE_FAN_SPEED: CmdSpeed,
     FEATURE_GATEWAY_LATENCY: CmdInitDiagnostic,
     FEATURE_GATEWAY_PACKET_LOSS: CmdInitDiagnostic,
     FEATURE_IONIZATION: CmdIonization,
@@ -156,6 +158,7 @@ class SyncleoBaseEntity[ProfileT: DeviceBaseProfile](Entity):
     """Base class for all Syncleo entities."""
 
     _attr_has_entity_name = True
+    _attr_should_poll = False
     _device_connection_states: ClassVar[dict[str, ConnectionState]] = {}
 
     def __init__(self, connection, profile: ProfileT, entry: SyncleoConfigEntry):

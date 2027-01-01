@@ -60,7 +60,7 @@ the repository's source ZIP or an extra `syncleo/` folder inside that directory.
 
 ### Device setup
 
-Then add device via these steps:
+Add device via these steps:
 1. Wait for autodiscovery (it's important).
 1. Paste "Share URL" from mobile app at adding device.
 1. Fix Vendor/Model if needed.

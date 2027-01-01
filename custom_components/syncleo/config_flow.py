@@ -2,7 +2,7 @@ import logging
 import random
 from typing import Any
 
-import voluptuous as vol
+import probatio
 from homeassistant import config_entries
 from homeassistant.components.sensor import SensorDeviceClass
 from homeassistant.config_entries import ConfigFlowResult
@@ -207,9 +207,9 @@ class SyncleoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="zeroconf_confirm",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(CONF_URL): str,
+                    probatio.Required(CONF_URL): str,
                 }
             ),
             description_placeholders={"host": host_str, "vendor": vendor_name},
@@ -260,12 +260,12 @@ class SyncleoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="model_config",
-            data_schema=vol.Schema(
+            data_schema=probatio.Schema(
                 {
-                    vol.Required(
+                    probatio.Required(
                         CONF_MANUFACTURER, default=suggested_manufacturer
                     ): str,
-                    vol.Required(CONF_MODEL, default=suggested_model): str,
+                    probatio.Required(CONF_MODEL, default=suggested_model): str,
                 }
             ),
             description_placeholders={"vendor": vendor.capitalize()},
@@ -295,9 +295,9 @@ class SyncleoConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 },
             )
 
-        schema = vol.Schema(
+        schema = probatio.Schema(
             {
-                vol.Required(CONF_SOURCE_ENTITY): selector.EntitySelector(
+                probatio.Required(CONF_SOURCE_ENTITY): selector.EntitySelector(
                     selector.EntitySelectorConfig(
                         domain="sensor", device_class=SensorDeviceClass.TEMPERATURE
                     )

@@ -8,6 +8,7 @@ from homeassistant.components.climate.const import (
     SWING_OFF,
     SWING_VERTICAL,
     ClimateEntityFeature,
+    HVACAction,
     HVACMode,
 )
 from homeassistant.const import ATTR_TEMPERATURE, UnitOfTemperature
@@ -35,7 +36,7 @@ async def async_setup_entry(
 
 
 class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
+    _attr_native_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_name = None
     _attr_translation_key = TRANLATION_KEY_CLIMATE
 
@@ -75,6 +76,21 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
         return self._current_hvac_mode
 
     @property
+    def hvac_action(self) -> HVACAction | None:
+        field_key = self._profile.action_program_data_field
+        if field_key is None:
+            return None
+        if self._current_hvac_mode == HVACMode.OFF:
+            return HVACAction.OFF
+
+        data = self.get_known_program_data(field_key)
+        if data is None:
+            return None
+        if int.from_bytes(data, byteorder="little") > 0:
+            return HVACAction.HEATING
+        return HVACAction.IDLE
+
+    @property
     def preset_mode(self) -> str | None:
         if self._current_preset_mode == PRESET_NONE and PRESET_NONE not in (
             self.preset_modes or []
@@ -112,13 +128,13 @@ class SyncleoClimate(SyncleoBaseEntity[ClimateProfile], ClimateEntity):
         return self._attr_max_temp
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         if not self.supported_features & ClimateEntityFeature.TARGET_TEMPERATURE:
             return None
         return self._target_temp
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self._current_temp
 
     @property
