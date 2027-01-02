@@ -45,9 +45,11 @@ class SyncleoNumber(SyncleoBaseEntity, NumberEntity):
             config = None
 
         if config:
-            self._attr_native_min_value = int(config.min_value)
-            self._attr_native_max_value = int(config.max_value)
-            self._attr_native_step = int(config.step)
+            scale = config.value_scale if self._is_program_data else 1.0
+            if not self._is_program_data:
+                self._attr_native_min_value = int(config.min_value)
+                self._attr_native_max_value = int(config.max_value)
+            self._attr_native_step = config.step * scale
             self._attr_native_unit_of_measurement = config.unit_of_measurement
         else:
             _LOGGER.warning(
@@ -57,11 +59,47 @@ class SyncleoNumber(SyncleoBaseEntity, NumberEntity):
             self._attr_native_max_value = 100
             self._attr_native_step = 1
 
-        self._value = float(self._attr_native_min_value)
+        self._value = float(self.native_min_value)
 
     @property
     def native_value(self) -> float | None:
         return self._value
+
+    @property
+    def native_min_value(self) -> float:
+        return self._native_bounds()[0]
+
+    @property
+    def native_max_value(self) -> float:
+        return self._native_bounds()[1]
+
+    def _native_bounds(self) -> tuple[float, float]:
+        if not self._is_program_data:
+            return self._attr_native_min_value, self._attr_native_max_value
+
+        config = self._profile.program_data_fields[self._feature_key]
+        raw_min, raw_max = self.get_program_data_bounds(self._feature_key)
+        return (
+            raw_min * config.value_scale + config.value_offset,
+            raw_max * config.value_scale + config.value_offset,
+        )
+
+    @property
+    def available(self) -> bool:
+        if not super().available:
+            return False
+        if self._is_program_data:
+            condition = self._profile.program_data_fields[
+                self._feature_key
+            ].available_when
+            if condition is not None:
+                source, expected_value = condition
+                data = self.get_known_program_data(source)
+                return (
+                    data is not None
+                    and int.from_bytes(data, byteorder="little") == expected_value
+                )
+        return True
 
     @callback
     def _handle_device_update(self, cmd):
@@ -71,18 +109,13 @@ class SyncleoNumber(SyncleoBaseEntity, NumberEntity):
 
         if self._is_program_data:
             data = self.get_program_data(self._feature_key)
-
-            if not data:
-                _LOGGER.warning(
-                    "No program data available for feature: %s", self._feature_key
-                )
-                value = self._attr_native_min_value
-
-            parsed_value = float(int.from_bytes(data, byteorder="little"))
-            value = max(
-                self._attr_native_min_value,
-                min(self._attr_native_max_value, parsed_value),
+            field_config = self._profile.program_data_fields[self._feature_key]
+            min_value, max_value = self._native_bounds()
+            parsed_value = (
+                int.from_bytes(data, byteorder="little") * field_config.value_scale
+                + field_config.value_offset
             )
+            value = max(min_value, min(max_value, parsed_value))
             _LOGGER.debug(
                 "Handle program data update for device %s, raw: %s, parsed: %s, processed: %s",
                 self._attr_unique_id,
@@ -111,9 +144,13 @@ class SyncleoNumber(SyncleoBaseEntity, NumberEntity):
         if self._is_program_data:
             field_config = self._profile.program_data_fields[self._feature_key]
 
-            fixed_value = max(
-                field_config.min_value, min(field_config.max_value, int(value))
-            )
+            raw_value = int(value)
+            if field_config.value_scale != 1.0 or field_config.value_offset != 0.0:
+                raw_value = round(
+                    (value - field_config.value_offset) / field_config.value_scale
+                )
+            min_value, max_value = self.get_program_data_bounds(self._feature_key)
+            fixed_value = max(min_value, min(max_value, raw_value))
             data = fixed_value.to_bytes(field_config.size, byteorder="little")
 
             await self.async_set_program_data(self._feature_key, data)
